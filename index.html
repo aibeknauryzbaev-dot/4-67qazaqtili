@@ -1649,13 +1649,13 @@
   const CHEST1_TASKS = [
     {
       words: ['Құмырсқа', 'илеу', 'салды.'],
-      correctIndices: [0, 1],
-      answerText: 'Дұрыс жауап: «Құмырсқа», «илеу» (не? сұрағына жауап беретін зат есімдер).'
+      correctIndices: [0],
+      answerText: 'Дұрыс жауап: «Құмырсқа» (не? сұрағына жауап беретін зат есім).'
     },
     {
       words: ['Кит', 'мұхитта', 'жүзеді.'],
-      correctIndices: [0, 1],
-      answerText: 'Дұрыс жауап: «Кит», «мұхитта» (не? қайда/неде? — зат есімдер).'
+      correctIndices: [0],
+      answerText: 'Дұрыс жауап: «Кит» (не? сұрағына жауап беретін зат есім).'
     }
   ];
 
@@ -2147,7 +2147,7 @@
 
     body.innerHTML = `
       <div class="task-instruction">
-        <span>Сөйлемдегі <strong>зат есімдерді</strong> тауып бас, содан кейін «Тексеру» батырмасын шерт.</span>
+        <span>Сөйлемдегі <strong>зат есімді</strong> тауып бас, содан кейін «Тексеру» батырмасын шерт.</span>
         <span class="step-badge">${stepNum} / ${CHEST1_TASKS.length} сөйлем</span>
       </div>
       <div class="teacher-answer-box">👁 Мұғалімге: ${task.answerText}</div>
@@ -2199,7 +2199,7 @@
         });
         fb.className = 'feedback-bar show ok';
         if (state.c1.step === 0) {
-          fb.textContent = 'Жарайсыңдар! «Құмырсқа» мен «илеу» — зат есімдер!';
+          fb.textContent = 'Жарайсыңдар! «Құмырсқа» — зат есім!';
           const checkBtn = document.getElementById('c1-check');
           checkBtn.textContent = 'Келесі сөйлем →';
           checkBtn.onclick = () => {
@@ -2208,7 +2208,7 @@
             renderChest1();
           };
         } else {
-          fb.textContent = 'Өте жақсы! «Кит» пен «мұхитта» — зат есімдер! 1-сандық ашылды!';
+          fb.textContent = 'Өте жақсы! «Кит» — зат есім! 1-сандық ашылды!';
           document.getElementById('c1-check').style.display = 'none';
           setTimeout(() => awardChestStar(1), 850);
         }
@@ -2222,8 +2222,8 @@
         });
         fb.className = 'feedback-bar show err';
         fb.textContent = state.c1.selected.length === 0
-          ? 'Алдымен сөйлемдегі зат есімдерді таңдаңыз!'
-          : 'Қате бар немесе бір зат есім қалып қойды. Заттың атын білдіретін сөздерді қайта қарап көріңдер!';
+          ? 'Алдымен сөйлемдегі зат есімді таңдаңыз!'
+          : 'Қате таңдалды. Заттың атын білдіретін дұрыс сөзді қайта таңдап көріңдер!';
       }
     });
   }
